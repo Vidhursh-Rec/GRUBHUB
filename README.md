@@ -78,7 +78,7 @@ The tests need no accounts or passwords. Before running later stages, copy
 
 Only results we have really run:
 
-- 2026-12-25: 16 of 16 setup tests pass on Python 3.13.
+- 2026-12-25: 20 of 20 setup tests pass on Python 3.13.
 
 ## Documents
 

@@ -10,6 +10,8 @@ data/
 
 # Course material and private notes: not ours to publish
 prompts & inspirations/
+*.ppt
+*.pptx
 
 # Tools and caches
 .venv/

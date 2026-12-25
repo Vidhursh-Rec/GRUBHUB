@@ -1,3 +1,4 @@
+import inspect
 from pathlib import Path
 
 import pytest
@@ -55,7 +56,7 @@ def test_secrets_never_appear_in_text(monkeypatch):
     assert "db-secret" not in str(error.value)
     assert "r2-secret" not in str(error.value)
     assert error.value.__cause__ is None
-    assert error.value.__suppress_context__
+    assert error.value.__context__ is None
 
 
 def test_paths_do_not_depend_on_current_folder(monkeypatch, tmp_path):
@@ -79,3 +80,16 @@ def test_example_file_lists_every_setting_without_secrets():
     assert set(pairs) == {*VALUES, "DUCKDB_PATH"}
     assert all(pairs[name] == "" for name in VALUES)
     assert Path(pairs["DUCKDB_PATH"]) == Path("data/warehouse.duckdb")
+
+
+def test_default_env_file_is_in_the_project_folder():
+    default = inspect.signature(load_settings).parameters["env_file"].default
+    assert default == PROJECT_ROOT / ".env"
+
+
+def test_wrongly_encoded_env_file_gives_a_safe_error(tmp_path):
+    env_file = tmp_path / ".env"
+    env_file.write_text("R2_SECRET_ACCESS_KEY=r2-secret", encoding="utf-16")
+    with pytest.raises(ConfigError, match="UTF-8") as error:
+        load_settings(env_file=env_file)
+    assert error.value.__context__ is None

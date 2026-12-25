@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 class ConfigError(Exception):
-    """Settings are missing or blank. The message holds names only, never values."""
+    """Settings cannot be loaded. The message never contains setting values."""
 
 
 class Settings(BaseSettings):
@@ -44,6 +44,8 @@ def load_settings(env_file: Path | None = PROJECT_ROOT / ".env") -> Settings:
         return Settings(_env_file=env_file)
     except ValidationError as error:
         names = sorted({str(item["loc"][0]).upper() for item in error.errors()})
-    # Raised outside the except block: pydantic's error can contain secret input values.
-    message = f"Missing or blank settings: {', '.join(names)}. See .env.example."
+        message = f"Missing or blank settings: {', '.join(names)}. See .env.example."
+    except UnicodeDecodeError:
+        message = "The .env file is not saved as UTF-8. Save it again with UTF-8 encoding."
+    # Raised outside the except blocks: the original errors can contain secret values.
     raise ConfigError(message) from None

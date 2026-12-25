@@ -9,7 +9,7 @@ choice. "Approved" means Claude proposed it and Vidhursh approved it.
 | 2026-12-25 | Two databases: OLTP for the app, OLAP for analytics | The app does many small writes; analytics does large scans | Vidhursh |
 | 2026-12-25 | Parent company is called Grubhub, with a non-affiliation notice | Grubhub does not operate in India; the notice avoids confusion with the real brand | Vidhursh; notice approved |
 | 2026-12-25 | Demo by a 1-minute video, no public hosting | Shows the full pipeline without hosting cost | Vidhursh |
-| 2026-12-25 | FastAPI is the only route from data to the website | Keeps keys out of the browser and leaves one place to control access | Approved |
+| 2026-12-25 | FastAPI is the only route from data to the website | Keeps keys out of the browser and leaves one place to control access | Vidhursh, confirming Claude's proposal |
 | 2026-12-25 | `payments` is its own table, one row per attempt | Keeps failed attempts, retries and refunds, which a column on orders would lose | Approved |
 | 2026-12-25 | Use payment history to send card and online-payment offers | Turns stored payment data into an action | Vidhursh |
 | 2026-12-25 | Food order addresses choose the warehouse zones | The parent company's address data should help the child company, not be wasted | Vidhursh |

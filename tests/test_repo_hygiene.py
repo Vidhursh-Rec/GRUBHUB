@@ -19,6 +19,8 @@ def is_ignored(path: str) -> bool:
         "data/warehouse.duckdb",
         "data/warehouse.duckdb.wal",
         "prompts & inspirations/course.pptx",
+        "course.pptx",
+        "docs/course.ppt",
     ],
 )
 def test_private_files_are_ignored(path):
