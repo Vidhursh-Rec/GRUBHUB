@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def is_ignored(path: str) -> bool:
-    result = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT)
+    result = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT, check=False)
     return result.returncode == 0
 
 
