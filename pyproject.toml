@@ -1,0 +1,22 @@
+[project]
+name = "grubhub-pipeline"
+version = "0.1.0"
+description = "Food delivery data pipeline: app database to analytics, warehouse zones and payment rewards"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pydantic-settings>=2.16"]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grubhub_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+data/
+*.duckdb
+*.duckdb.wal
+
+# Course material and private notes: not ours to publish
+prompts & inspirations/
+
+# Tools and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
