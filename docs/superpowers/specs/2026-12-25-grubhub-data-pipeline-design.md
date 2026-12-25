@@ -1,6 +1,6 @@
 # Grubhub data pipeline: design
 
-Status: **waiting for Vidhursh's approval**. No code exists yet.
+Status: **approved by Vidhursh on 2026-12-25**.
 
 Labels used here:
 - **Decided**: Vidhursh chose it.
@@ -184,8 +184,7 @@ exact addresses.
 - **R2 free plan:** 10 GB storage a month. Going over is billed.
 - **Resend free plan:** 100 emails a day, 3,000 a month.
 - **Laptop:** about 12 GB free disk when checked on 2026-12-23.
-- **Python:** 3.12 is proposed. The laptop has 3.13, where support in these tools
-  is less certain.
+- **Python:** 3.13. The planned packages resolved together on it on 2026-12-25.
 - **Git:** the user folder is itself a Git repo. This project needs its own repo
   before any commit.
 - **Alerts:** if everything runs on the laptop and it is off, no alert is sent.
